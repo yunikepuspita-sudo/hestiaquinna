@@ -1,19 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-
-const stops = [
-  { id: "hero", label: "Start" },
-  { id: "earth", label: "Earth" },
-  { id: "moon", label: "Moon" },
-  { id: "solar-system", label: "Solar System" },
-  { id: "milky-way", label: "Milky Way" },
-  { id: "research", label: "Research" },
-  { id: "journal", label: "Science Journal" },
-  { id: "olympiad", label: "Olympiad" },
-  { id: "timeline", label: "Timeline" },
-  { id: "about", label: "About" },
-];
+import { navSections as stops } from "@/lib/content";
 
 export default function SideNav() {
   const [active, setActive] = useState("hero");

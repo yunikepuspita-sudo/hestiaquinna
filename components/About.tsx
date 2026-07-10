@@ -57,16 +57,14 @@ export default function About() {
           </p>
 
           <div className="mt-8 flex flex-wrap gap-3">
-            {["Physics", "Astronomy", "Artificial Intelligence", "Python", "Research"].map(
-              (tag) => (
-                <span
-                  key={tag}
-                  className="rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-sm text-ice/80"
-                >
-                  {tag}
-                </span>
-              )
-            )}
+            {profile.skills.map((tag) => (
+              <span
+                key={tag}
+                className="rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-sm text-ice/80"
+              >
+                {tag}
+              </span>
+            ))}
           </div>
         </motion.div>
       </div>
