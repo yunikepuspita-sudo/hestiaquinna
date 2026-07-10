@@ -41,6 +41,28 @@ export const metadata: Metadata = {
     "scrollytelling",
   ],
   authors: [{ name: "Hestia Quinna" }],
+  creator: "Hestia Quinna",
+  publisher: "Hestia Quinna",
+  alternates: {
+    canonical: SITE_URL,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  // Set NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION in the Netlify build env to the
+  // token from Google Search Console (Settings → Ownership verification →
+  // HTML tag) so Google can confirm ownership and start indexing.
+  verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
+    : undefined,
   openGraph: {
     type: "website",
     url: SITE_URL,
@@ -66,6 +88,39 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
+// Structured data helps Google understand who/what the site is about and can
+// surface a richer result (knowledge panel, sitelinks search box).
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${SITE_URL}/#person`,
+      name: "Hestia Quinna",
+      url: SITE_URL,
+      description:
+        "Student and researcher exploring physics, astronomy, and artificial intelligence.",
+      knowsAbout: [
+        "Physics",
+        "Astronomy",
+        "Astrophysics",
+        "Artificial Intelligence",
+        "Astronomy Olympiad",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: "Hestia Quinna",
+      description:
+        "The digital scientific identity of Hestia Quinna — an immersive cosmic journey through physics, astronomy, and artificial intelligence.",
+      inLanguage: "en",
+      publisher: { "@id": `${SITE_URL}/#person` },
+    },
+  ],
+};
+
 export default function RootLayout({
   children,
 }: {
@@ -76,7 +131,13 @@ export default function RootLayout({
       lang="en"
       className={`${display.variable} ${body.variable} ${mono.variable}`}
     >
-      <body>{children}</body>
+      <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+        {children}
+      </body>
     </html>
   );
 }
