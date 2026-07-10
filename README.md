@@ -74,9 +74,13 @@ Every push to the deploy branch triggers an automatic rebuild.
 ## 🧩 Editing content
 
 All copy lives in [`lib/content.ts`](./lib/content.ts) — journey text,
-research planets, missions, medals, the timeline, and the "Ask Hestia"
-knowledge base. Add a mission or a medal there and the UI updates itself.
-No component changes required.
+research planets, missions, medals, the timeline, the "Ask Hestia"
+knowledge base, the profile, and even the navigation and footer links.
+The file opens with a short, plain-language editing guide, so you don't
+need to be a programmer to update it: change the words between the quotes,
+copy a block to add an item, delete a block to remove one. Add a mission,
+a medal, or a journey stop and the UI (including the side-rail navigation)
+updates itself — no component changes required.
 
 ## 🔭 Roadmap
 

@@ -1,9 +1,27 @@
 // ---------------------------------------------------------------------------
 // Central content model for hestiaquinna.com
-// Everything Hestia might update over the years lives here so the rest of the
-// codebase stays presentation-only. Add a mission, a medal, a planet — the UI
-// picks it up automatically.
 // ---------------------------------------------------------------------------
+//
+// 👋 EDITING GUIDE (you don't need to be a programmer)
+//
+// This single file holds ALL the words and lists that make up the site. Change
+// the text here and the page updates itself — you never have to touch the
+// components. A few gentle rules:
+//
+//   • Keep the punctuation. Every line of text sits inside "quotes" and ends
+//     with a comma. Leave the quotes and commas exactly where they are and
+//     only change the words between the quotes.
+//   • To ADD an item (a mission, a medal, a journey stop…), copy one existing
+//     { ... } block, paste it right below, and edit the words inside.
+//   • To REMOVE an item, delete its whole { ... } block, including the comma.
+//   • The little "id" values (like "earth" or "m1") are internal labels — keep
+//     each one unique and stick to lowercase letters, numbers, and dashes.
+//
+// Each section below is marked with a heading so you can find what you need.
+// ---------------------------------------------------------------------------
+
+// ------------------------------ Journey ------------------------------------
+// The scroll outward from home into deep space. Each stop is one full screen.
 
 export type JourneyStop = {
   id: string;
@@ -309,9 +327,42 @@ export const suggestedQuestions = [
   "How does AI help astronomy?",
 ];
 
+// ------------------------------ Profile ------------------------------------
+// Who Hestia is. The `skills` list becomes the tag pills in the About section —
+// add or remove a word and the pills follow.
+
 export const profile = {
   name: "Hestia Quinna",
   tagline: "Exploring Physics, Astronomy and Artificial Intelligence.",
   slogan: "Exploring the Universe, One Question at a Time.",
   domain: "hestiaquinna.com",
+  skills: ["Physics", "Astronomy", "Artificial Intelligence", "Python", "Research"],
 };
+
+// ---------------------------- Navigation -----------------------------------
+// The side-rail dots and the footer links, in one place. The journey stops are
+// pulled straight from the `journey` list above, so adding a new stop there
+// automatically adds it to the navigation too — no need to repeat yourself.
+
+export type NavSection = {
+  id: string; // must match a section's `id` on the page
+  label: string;
+};
+
+export const navSections: NavSection[] = [
+  { id: "hero", label: "Start" },
+  ...journey.map((stop) => ({ id: stop.id, label: stop.label })),
+  { id: "research", label: "Research" },
+  { id: "journal", label: "Science Journal" },
+  { id: "olympiad", label: "Olympiad" },
+  { id: "timeline", label: "Timeline" },
+  { id: "about", label: "About" },
+];
+
+// The shorter set of shortcuts shown in the footer.
+export const footerLinks: NavSection[] = [
+  { id: "hero", label: "Top" },
+  { id: "research", label: "Research" },
+  { id: "journal", label: "Journal" },
+  { id: "timeline", label: "Trajectory" },
+];
